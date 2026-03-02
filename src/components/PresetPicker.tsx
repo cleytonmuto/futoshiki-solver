@@ -1,10 +1,11 @@
-import { PRESET_LIST } from "../solver/presets";
+import type { Difficulty } from "../solver/presets";
+import { PRESET_OPTIONS } from "../solver/presets";
 
 interface PresetPickerProps {
-  onLoad: (id: number) => void;
+  onLoad: (size: number, difficulty: Difficulty) => void;
 }
 
-const DIFFICULTY_CLASS: Record<string, string> = {
+const DIFFICULTY_CLASS: Record<Difficulty, string> = {
   Easy: "badge--easy",
   Medium: "badge--medium",
   Hard: "badge--hard",
@@ -15,12 +16,12 @@ export function PresetPicker({ onLoad }: PresetPickerProps) {
     <div className="preset-picker">
       <span className="preset-picker__label">Load a puzzle</span>
       <div className="preset-picker__list">
-        {PRESET_LIST.map((p) => (
+        {PRESET_OPTIONS.map((p) => (
           <button
             key={p.id}
             className="preset-btn"
-            onClick={() => onLoad(p.id)}
-            title={`${p.label} — ${p.difficulty}`}
+            onClick={() => onLoad(p.size, p.difficulty)}
+            title={`${p.label} — random valid puzzle`}
           >
             <span className="preset-btn__name">{p.label}</span>
             <span className={`badge ${DIFFICULTY_CLASS[p.difficulty]}`}>

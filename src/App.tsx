@@ -3,7 +3,7 @@ import type { PuzzleState, CellValue, Constraint } from "./solver/types";
 import { validate, isSolution } from "./solver/validator";
 import { solve, solveWithSteps, getHint } from "./solver/solver";
 import type { SolveStep } from "./solver/solver";
-import { PRESET_LIST } from "./solver/presets";
+import { generateRandomPuzzle } from "./solver/presets";
 import { useUndoRedo } from "./hooks/useUndoRedo";
 import { Grid } from "./components/Grid";
 import { Controls } from "./components/Controls";
@@ -92,11 +92,10 @@ export default function App() {
     exitStepMode();
   }
 
-  // ── Load preset ─────────────────────────────────────────────────────────────
-  function handleLoadPreset(id: number) {
-    const preset = PRESET_LIST.find((p) => p.id === id);
-    if (!preset) return;
-    resetPuzzle(preset.puzzle);
+  // ── Load preset (random valid puzzle) ────────────────────────────────────────
+  function handleLoadPreset(size: number, difficulty: "Easy" | "Medium" | "Hard") {
+    const puzzle = generateRandomPuzzle(size, difficulty);
+    resetPuzzle(puzzle);
     clearStatus();
     exitStepMode();
   }
